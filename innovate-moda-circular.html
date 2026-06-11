@@ -1,0 +1,570 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Innovate Moda Circular</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --verde:  #4A6741;
+      --salvia: #7A9E76;
+      --beige:  #E8DCC8;
+      --tierra: #8B6F47;
+      --crema:  #F5F0E8;
+      --oscuro: #2C3B2A;
+      --gris:   #6B6B5E;
+    }
+    html { scroll-behavior: smooth; }
+    body { font-family: 'Inter', sans-serif; background: var(--crema); color: var(--oscuro); overflow-x: hidden; }
+
+    /* NAV */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 200;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 1.1rem 5%;
+      background: rgba(245,240,232,0.94);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid rgba(74,103,65,0.12);
+    }
+    .nav-logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.15rem; font-weight: 700; color: var(--verde);
+      display: flex; align-items: center; gap: 0.55rem; text-decoration: none;
+    }
+    .circle-icon {
+      width: 26px; height: 26px;
+      border: 2.5px solid var(--salvia); border-radius: 50%;
+      position: relative; animation: spin-slow 12s linear infinite;
+      flex-shrink: 0;
+    }
+    .circle-icon::after {
+      content: ''; position: absolute; top: 50%; left: 50%;
+      transform: translate(-50%,-50%);
+      width: 7px; height: 7px; background: var(--salvia); border-radius: 50%;
+    }
+    @keyframes spin-slow { to { transform: rotate(360deg); } }
+    .nav-links { display: flex; gap: 1.75rem; list-style: none; }
+    .nav-links a { text-decoration: none; font-size: 0.85rem; font-weight: 500; color: var(--gris); transition: color .2s; }
+    .nav-links a:hover { color: var(--verde); }
+    .cart-btn {
+      position: relative; background: var(--verde); color: white;
+      border: none; cursor: pointer; border-radius: 2rem;
+      padding: 0.5rem 1.2rem; font-family: 'Inter',sans-serif;
+      font-size: 0.85rem; font-weight: 600; display: flex; align-items: center; gap: 0.5rem;
+      transition: background .2s;
+    }
+    .cart-btn:hover { background: var(--oscuro); }
+    .cart-count {
+      background: var(--tierra); color: white;
+      border-radius: 50%; width: 18px; height: 18px;
+      font-size: 0.7rem; font-weight: 700;
+      display: flex; align-items: center; justify-content: center;
+    }
+
+    /* HERO */
+    .hero {
+      min-height: 100vh; display: grid; grid-template-columns: 1fr 1fr;
+      align-items: center; padding: 7rem 5% 4rem; gap: 4rem;
+      position: relative; overflow: hidden;
+    }
+    .hero::before {
+      content: ''; position: absolute; right: -10%; top: -5%;
+      width: 60vw; height: 60vw; border-radius: 50%;
+      background: radial-gradient(circle, rgba(122,158,118,0.13) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    .hero-text { position: relative; z-index: 1; }
+    .hero-eyebrow {
+      display: inline-flex; align-items: center; gap: 0.5rem;
+      font-size: 0.72rem; font-weight: 600; letter-spacing: .12em;
+      text-transform: uppercase; color: var(--tierra); margin-bottom: 1.5rem;
+    }
+    .hero-eyebrow span { width: 26px; height: 1px; background: var(--tierra); }
+    .hero h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2.8rem, 5vw, 4.2rem); line-height: 1.08;
+      font-weight: 700; margin-bottom: 1.4rem;
+    }
+    .hero h1 em { font-style: italic; color: var(--verde); }
+    .hero-desc { font-size: 1rem; line-height: 1.7; color: var(--gris); max-width: 440px; margin-bottom: 2.2rem; }
+    .hero-actions { display: flex; gap: 1rem; flex-wrap: wrap; }
+    .btn-primary {
+      display: inline-block; background: var(--verde); color: white;
+      text-decoration: none; padding: .8rem 1.8rem; border-radius: 2rem;
+      font-size: .88rem; font-weight: 600; transition: background .2s, transform .15s;
+    }
+    .btn-primary:hover { background: var(--oscuro); transform: translateY(-1px); }
+    .btn-secondary {
+      display: inline-block; border: 1.5px solid var(--verde); color: var(--verde);
+      text-decoration: none; padding: .8rem 1.8rem; border-radius: 2rem;
+      font-size: .88rem; font-weight: 600; transition: background .2s, color .2s;
+    }
+    .btn-secondary:hover { background: var(--verde); color: white; }
+    .hero-visual { display: flex; align-items: center; justify-content: center; }
+    .orbit-ring { position: relative; width: min(380px,44vw); height: min(380px,44vw); }
+    .orbit-ring .ring {
+      position: absolute; inset: 0; border-radius: 50%; border: 1.5px solid;
+      animation: orbit-spin linear infinite;
+    }
+    .ring-1 { border-color: rgba(74,103,65,.25); animation-duration: 20s; }
+    .ring-2 { inset: 12%; border-color: rgba(122,158,118,.35); animation-duration: 15s; animation-direction: reverse; }
+    .ring-3 { inset: 24%; border-color: rgba(139,111,71,.2); animation-duration: 28s; }
+    @keyframes orbit-spin { to { transform: rotate(360deg); } }
+    .ring-dot { position: absolute; width: 9px; height: 9px; border-radius: 50%; background: var(--salvia); top: -4px; left: 50%; transform: translateX(-50%); }
+    .ring-2 .ring-dot { background: var(--tierra); }
+    .ring-3 .ring-dot { background: var(--verde); }
+    .orbit-center {
+      position: absolute; inset: 35%; border-radius: 50%;
+      background: linear-gradient(135deg, var(--salvia), var(--verde));
+      display: flex; align-items: center; justify-content: center;
+    }
+    .orbit-center-text { text-align: center; color: white; font-family: 'Playfair Display',serif; font-size: clamp(.65rem,1.4vw,.9rem); line-height: 1.3; font-weight: 600; }
+
+    /* FILTROS Y CATÁLOGO */
+    .section-catalog { padding: 5rem 5%; background: white; }
+    .catalog-header { display: flex; align-items: flex-end; justify-content: space-between; margin-bottom: 2.5rem; flex-wrap: wrap; gap: 1.5rem; }
+    .catalog-header-left .section-label { font-size: .72rem; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--tierra); margin-bottom: .5rem; }
+    .catalog-header-left h2 { font-family: 'Playfair Display',serif; font-size: clamp(1.7rem,3vw,2.5rem); font-weight: 700; }
+    .catalog-header-left h2 em { font-style: italic; color: var(--verde); }
+    .filter-tabs { display: flex; gap: .5rem; flex-wrap: wrap; }
+    .filter-tab {
+      padding: .45rem 1.1rem; border-radius: 2rem; border: 1.5px solid rgba(74,103,65,.25);
+      background: transparent; cursor: pointer; font-family: 'Inter',sans-serif;
+      font-size: .8rem; font-weight: 500; color: var(--gris); transition: all .2s;
+    }
+    .filter-tab.active, .filter-tab:hover { background: var(--verde); border-color: var(--verde); color: white; }
+
+    .products-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px,1fr)); gap: 1.5rem; }
+
+    .product-card {
+      border-radius: 1.25rem; overflow: hidden;
+      border: 1px solid rgba(74,103,65,.1);
+      background: var(--crema);
+      transition: transform .25s, box-shadow .25s;
+    }
+    .product-card:hover { transform: translateY(-4px); box-shadow: 0 12px 32px rgba(44,59,42,.1); }
+    .product-img {
+      width: 100%; aspect-ratio: 4/3;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 4rem; background: linear-gradient(145deg,#e8f0e6,#d4e3d0);
+      position: relative;
+    }
+    .product-img.ninos-bg  { background: linear-gradient(145deg,#f0ebe0,#e5d9c2); }
+    .product-img.adultos-bg { background: linear-gradient(145deg,#e2ddd6,#d0c9bc); }
+    .product-badge {
+      position: absolute; top: .75rem; left: .75rem;
+      background: var(--verde); color: white;
+      font-size: .65rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase;
+      padding: .2rem .6rem; border-radius: 2rem;
+    }
+    .product-body { padding: 1.1rem 1.25rem 1.25rem; }
+    .product-cat { font-size: .68rem; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: var(--tierra); margin-bottom: .3rem; }
+    .product-name { font-family: 'Playfair Display',serif; font-size: 1.05rem; font-weight: 600; margin-bottom: .4rem; }
+    .product-desc { font-size: .78rem; line-height: 1.55; color: var(--gris); margin-bottom: .9rem; }
+    .product-sizes { display: flex; gap: .35rem; flex-wrap: wrap; margin-bottom: 1rem; }
+    .size-btn {
+      padding: .25rem .6rem; border-radius: .4rem;
+      border: 1.5px solid rgba(74,103,65,.25); background: white;
+      font-size: .72rem; font-weight: 600; cursor: pointer;
+      color: var(--gris); transition: all .15s; font-family: 'Inter',sans-serif;
+    }
+    .size-btn:hover, .size-btn.selected { background: var(--verde); border-color: var(--verde); color: white; }
+    .product-footer { display: flex; align-items: center; justify-content: space-between; }
+    .product-price { font-family: 'Playfair Display',serif; font-size: 1.3rem; font-weight: 700; color: var(--verde); }
+    .add-cart-btn {
+      background: var(--verde); color: white; border: none; cursor: pointer;
+      border-radius: .65rem; padding: .5rem 1rem; font-family: 'Inter',sans-serif;
+      font-size: .8rem; font-weight: 600; transition: background .2s, transform .15s;
+    }
+    .add-cart-btn:hover { background: var(--oscuro); transform: scale(1.03); }
+
+    /* CARRITO LATERAL */
+    .cart-overlay {
+      position: fixed; inset: 0; background: rgba(0,0,0,.4);
+      z-index: 300; opacity: 0; pointer-events: none; transition: opacity .3s;
+    }
+    .cart-overlay.open { opacity: 1; pointer-events: all; }
+    .cart-drawer {
+      position: fixed; top: 0; right: 0; bottom: 0; width: min(420px,100vw);
+      background: var(--crema); z-index: 301;
+      transform: translateX(100%); transition: transform .35s cubic-bezier(.4,0,.2,1);
+      display: flex; flex-direction: column;
+      box-shadow: -8px 0 40px rgba(0,0,0,.15);
+    }
+    .cart-drawer.open { transform: translateX(0); }
+    .cart-header {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 1.5rem 1.5rem 1rem;
+      border-bottom: 1px solid rgba(74,103,65,.12);
+    }
+    .cart-header h3 { font-family: 'Playfair Display',serif; font-size: 1.3rem; font-weight: 700; }
+    .cart-close { background: none; border: none; cursor: pointer; font-size: 1.4rem; color: var(--gris); padding: .2rem; }
+    .cart-items { flex: 1; overflow-y: auto; padding: 1rem 1.5rem; display: flex; flex-direction: column; gap: .85rem; }
+    .cart-empty { text-align: center; color: var(--gris); padding: 3rem 1rem; font-size: .9rem; }
+    .cart-empty span { display: block; font-size: 3rem; margin-bottom: 1rem; }
+    .cart-item {
+      display: flex; gap: 1rem; align-items: center;
+      background: white; border-radius: 1rem; padding: .85rem;
+      border: 1px solid rgba(74,103,65,.08);
+    }
+    .cart-item-icon { font-size: 2rem; width: 52px; height: 52px; background: #e8f0e6; border-radius: .75rem; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+    .cart-item-info { flex: 1; min-width: 0; }
+    .cart-item-name { font-size: .88rem; font-weight: 600; margin-bottom: .15rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .cart-item-size { font-size: .72rem; color: var(--tierra); font-weight: 500; margin-bottom: .3rem; }
+    .cart-item-price { font-family: 'Playfair Display',serif; font-size: 1rem; font-weight: 700; color: var(--verde); }
+    .cart-item-remove { background: none; border: none; cursor: pointer; color: #bbb; font-size: 1.1rem; padding: .2rem; transition: color .15s; }
+    .cart-item-remove:hover { color: #c0392b; }
+    .cart-footer { padding: 1.25rem 1.5rem; border-top: 1px solid rgba(74,103,65,.12); }
+    .cart-total { display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.25rem; }
+    .cart-total span { font-size: .9rem; color: var(--gris); }
+    .cart-total strong { font-family: 'Playfair Display',serif; font-size: 1.5rem; font-weight: 700; color: var(--oscuro); }
+    .whatsapp-btn {
+      display: flex; align-items: center; justify-content: center; gap: .6rem;
+      width: 100%; background: #25D366; color: white; border: none; cursor: pointer;
+      border-radius: 1rem; padding: 1rem; font-family: 'Inter',sans-serif;
+      font-size: .95rem; font-weight: 700; transition: background .2s; text-decoration: none;
+    }
+    .whatsapp-btn:hover { background: #1da853; }
+    .whatsapp-btn svg { width: 22px; height: 22px; fill: white; flex-shrink: 0; }
+
+    /* SECCIÓN CÓMO FUNCIONA */
+    .section-how { padding: 5.5rem 5%; background: var(--crema); }
+    .how-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; align-items: center; }
+    .section-label-sm { font-size: .72rem; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--tierra); margin-bottom: .5rem; }
+    .section-title-lg { font-family: 'Playfair Display',serif; font-size: clamp(1.8rem,3vw,2.6rem); font-weight: 700; margin-bottom: 2.5rem; }
+    .section-title-lg em { font-style: italic; color: var(--verde); }
+    .how-steps { display: flex; flex-direction: column; gap: 1.8rem; }
+    .step { display: flex; gap: 1.4rem; align-items: flex-start; }
+    .step-num { font-family: 'Playfair Display',serif; font-size: 2.2rem; font-weight: 700; color: var(--salvia); line-height: 1; flex-shrink: 0; opacity: .6; }
+    .step-body h4 { font-size: .95rem; font-weight: 600; margin-bottom: .35rem; }
+    .step-body p { font-size: .82rem; line-height: 1.65; color: var(--gris); }
+    .how-visual {
+      border-radius: 2rem; background: linear-gradient(145deg, var(--salvia), var(--verde));
+      padding: 2.8rem 2.2rem; color: white; text-align: center; position: relative; overflow: hidden;
+    }
+    .how-visual::before { content: '♻'; position: absolute; font-size: 16rem; opacity: .07; top: -2rem; right: -2rem; line-height: 1; }
+    .how-visual h3 { font-family: 'Playfair Display',serif; font-size: 1.7rem; font-weight: 700; margin-bottom: .9rem; }
+    .how-visual p { font-size: .88rem; line-height: 1.7; opacity: .88; }
+    .how-stat { margin-top: 1.8rem; display: flex; gap: 1.5rem; justify-content: center; flex-wrap: wrap; }
+    .how-stat div { text-align: center; }
+    .how-stat strong { display: block; font-family: 'Playfair Display',serif; font-size: 1.9rem; font-weight: 700; }
+    .how-stat span { font-size: .72rem; opacity: .8; letter-spacing: .05em; }
+
+    /* VALORES */
+    .section-vals { padding: 5.5rem 5%; background: var(--oscuro); color: white; }
+    .vals-header { margin-bottom: 3rem; }
+    .vals-header .section-label-sm { color: var(--salvia); }
+    .vals-header .section-title-lg { color: white; margin-bottom: 0; }
+    .vals-grid { display: grid; grid-template-columns: repeat(4,1fr); gap: 1.5rem; }
+    .val-item { padding: 1.8rem; border: 1px solid rgba(255,255,255,.1); border-radius: 1rem; transition: border-color .2s, background .2s; }
+    .val-item:hover { border-color: var(--salvia); background: rgba(122,158,118,.08); }
+    .val-icon { font-size: 1.7rem; margin-bottom: .85rem; }
+    .val-item h4 { font-size: .88rem; font-weight: 600; margin-bottom: .4rem; }
+    .val-item p { font-size: .78rem; line-height: 1.6; color: rgba(255,255,255,.58); }
+
+    /* FOOTER */
+    footer { background: var(--oscuro); color: rgba(255,255,255,.45); text-align: center; padding: 1.8rem 5%; font-size: .78rem; border-top: 1px solid rgba(255,255,255,.06); }
+    footer strong { color: rgba(255,255,255,.8); }
+
+    /* TOAST */
+    .toast {
+      position: fixed; bottom: 2rem; left: 50%; transform: translateX(-50%) translateY(80px);
+      background: var(--oscuro); color: white; padding: .75rem 1.5rem;
+      border-radius: 2rem; font-size: .85rem; font-weight: 500;
+      z-index: 500; transition: transform .3s cubic-bezier(.4,0,.2,1);
+      white-space: nowrap; pointer-events: none;
+    }
+    .toast.show { transform: translateX(-50%) translateY(0); }
+
+    /* RESPONSIVE */
+    @media (max-width: 900px) {
+      .hero { grid-template-columns: 1fr; padding-top: 6rem; text-align: center; }
+      .hero-desc { max-width: 100%; }
+      .hero-actions { justify-content: center; }
+      .hero-visual { display: none; }
+      .how-grid { grid-template-columns: 1fr; }
+      .vals-grid { grid-template-columns: 1fr 1fr; }
+      .nav-links { display: none; }
+      .catalog-header { flex-direction: column; align-items: flex-start; }
+    }
+    @media (max-width: 560px) {
+      .vals-grid { grid-template-columns: 1fr; }
+      .products-grid { grid-template-columns: 1fr 1fr; gap: 1rem; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .circle-icon, .orbit-ring .ring { animation: none; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-logo">
+    <div class="circle-icon"></div>
+    Innovate
+  </a>
+  <ul class="nav-links">
+    <li><a href="#catalogo">Catálogo</a></li>
+    <li><a href="#como-funciona">Cómo funciona</a></li>
+    <li><a href="#nosotros">Nosotros</a></li>
+  </ul>
+  <button class="cart-btn" onclick="toggleCart()">
+    🛒 Carrito
+    <span class="cart-count" id="cartCount">0</span>
+  </button>
+</nav>
+
+<!-- CARRITO LATERAL -->
+<div class="cart-overlay" id="cartOverlay" onclick="toggleCart()"></div>
+<div class="cart-drawer" id="cartDrawer">
+  <div class="cart-header">
+    <h3>🛒 Tu carrito</h3>
+    <button class="cart-close" onclick="toggleCart()">✕</button>
+  </div>
+  <div class="cart-items" id="cartItems">
+    <div class="cart-empty"><span>🌿</span>Tu carrito está vacío.<br>¡Encontrá tu próxima prenda favorita!</div>
+  </div>
+  <div class="cart-footer">
+    <div class="cart-total">
+      <span>Total</span>
+      <strong id="cartTotal">$0</strong>
+    </div>
+    <a id="whatsappBtn" href="#" class="whatsapp-btn" target="_blank">
+      <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+      Pedir por WhatsApp
+    </a>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-text">
+    <div class="hero-eyebrow"><span></span>Moda consciente</div>
+    <h1>Ropa que <em>vuelve<br>a vivir</em></h1>
+    <p class="hero-desc">Prendas de calidad — usadas o nuevas en perfecto estado — para bebés, niños y adultos. Moda circular que cuida tu bolsillo y el planeta.</p>
+    <div class="hero-actions">
+      <a href="#catalogo" class="btn-primary">Ver catálogo</a>
+      <a href="#como-funciona" class="btn-secondary">Cómo funciona</a>
+    </div>
+  </div>
+  <div class="hero-visual">
+    <div class="orbit-ring">
+      <div class="ring ring-1"><div class="ring-dot"></div></div>
+      <div class="ring ring-2"><div class="ring-dot"></div></div>
+      <div class="ring ring-3"><div class="ring-dot"></div></div>
+      <div class="orbit-center"><div class="orbit-center-text">moda<br>circular</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- CATÁLOGO -->
+<section class="section-catalog" id="catalogo">
+  <div class="catalog-header">
+    <div class="catalog-header-left">
+      <div class="section-label">Nuestros productos</div>
+      <h2>Encontrá tu próxima <em>prenda favorita</em></h2>
+    </div>
+    <div class="filter-tabs">
+      <button class="filter-tab active" onclick="filterProducts('todos', this)">Todos</button>
+      <button class="filter-tab" onclick="filterProducts('bebes', this)">👶 Bebés</button>
+      <button class="filter-tab" onclick="filterProducts('ninos', this)">🧒 Niños</button>
+      <button class="filter-tab" onclick="filterProducts('adultos', this)">🧑 Adultos</button>
+    </div>
+  </div>
+  <div class="products-grid" id="productsGrid"></div>
+</section>
+
+<!-- CÓMO FUNCIONA -->
+<section class="section-how" id="como-funciona">
+  <div class="section-label-sm">El proceso</div>
+  <div class="section-title-lg">Así de <em>simple</em></div>
+  <div class="how-grid">
+    <div class="how-steps">
+      <div class="step">
+        <div class="step-num">1</div>
+        <div class="step-body"><h4>Explorá el catálogo</h4><p>Navegá entre bebés, niños y adultos. Cada prenda está cuidadosamente seleccionada y en perfecto estado.</p></div>
+      </div>
+      <div class="step">
+        <div class="step-num">2</div>
+        <div class="step-body"><h4>Elegí talle y agregá al carrito</h4><p>Seleccioná el talle y sumá todo lo que te guste. Tu carrito se arma solo.</p></div>
+      </div>
+      <div class="step">
+        <div class="step-num">3</div>
+        <div class="step-body"><h4>Pedí por WhatsApp</h4><p>Con un clic te llega el resumen del pedido a nuestro WhatsApp. Coordinamos entrega o envío.</p></div>
+      </div>
+      <div class="step">
+        <div class="step-num">4</div>
+        <div class="step-body"><h4>Volvé a circular</h4><p>Cuando ya no lo usás, podés vendernos o canjearnos tus prendas. El ciclo nunca termina.</p></div>
+      </div>
+    </div>
+    <div class="how-visual">
+      <h3>El impacto de elegir circular</h3>
+      <p>Cada prenda que viaja a un nuevo hogar es ropa que no termina en un relleno sanitario. Juntos construimos una moda más consciente.</p>
+      <div class="how-stat">
+        <div><strong>80%</strong><span>menos emisiones<br>que ropa nueva</span></div>
+        <div><strong>3×</strong><span>más vida útil<br>por prenda</span></div>
+        <div><strong>♾</strong><span>el ciclo<br>continúa</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- VALORES -->
+<section class="section-vals" id="nosotros">
+  <div class="vals-header">
+    <div class="section-label-sm">Quiénes somos</div>
+    <div class="section-title-lg">Creemos en una moda <em>que cuida</em></div>
+  </div>
+  <div class="vals-grid">
+    <div class="val-item"><div class="val-icon">🌱</div><h4>Sustentabilidad real</h4><p>Cada prenda que circula es una decisión de impacto positivo para el planeta y las generaciones futuras.</p></div>
+    <div class="val-item"><div class="val-icon">✅</div><h4>Calidad garantizada</h4><p>Solo aceptamos prendas en perfecto estado. Cada pieza pasa por nuestra revisión antes de llegar a vos.</p></div>
+    <div class="val-item"><div class="val-icon">💛</div><h4>Accesibilidad</h4><p>La moda de calidad no debería ser un privilegio. Precios justos para todas las familias.</p></div>
+    <div class="val-item"><div class="val-icon">🤝</div><h4>Comunidad</h4><p>Somos una red de personas que eligen consciente. Cada compra fortalece este movimiento.</p></div>
+  </div>
+</section>
+
+<footer>
+  <p><strong>Innovate Moda Circular</strong> · Bebés · Niños · Adultos · Hecho con 💚 para un planeta más verde</p>
+</footer>
+
+<script>
+  const WA_NUMBER = '5491157170358';
+
+  const products = [
+    { id:1, name:'Body manga corta', cat:'bebes', desc:'Algodón suave, talle único. Colores pasteles. Ideal para los primeros meses.', price:1800, sizes:['0-3m','3-6m','6-9m','9-12m'], icon:'👶', bg:'', badge:'Perfecto estado' },
+    { id:2, name:'Enterito de polar', cat:'bebes', desc:'Abrigo suave para bebés. Material polar antialérgico, cierre frontal.', price:2500, sizes:['0-3m','3-6m','6-12m','12-18m'], icon:'🧸', bg:'', badge:'Nuevo' },
+    { id:3, name:'Set 3 piezas algodón', cat:'bebes', desc:'Body + pantalón + babero. Algodón 100% pima, lavado fácil.', price:3200, sizes:['RN','0-3m','3-6m','6-9m'], icon:'🌿', bg:'', badge:'Perfecto estado' },
+    { id:4, name:'Remera estampada', cat:'ninos', desc:'Estampado divertido, tela fresca. Perfecta para el día a día.', price:1500, sizes:['2','4','6','8','10','12'], icon:'👕', bg:'ninos-bg', badge:'Perfecto estado' },
+    { id:5, name:'Pantalón jogger', cat:'ninos', desc:'Cómodo y elástico. Ideal para jugar. Talles del 2 al 14.', price:2200, sizes:['2','4','6','8','10','12','14'], icon:'👖', bg:'ninos-bg', badge:'Nuevo' },
+    { id:6, name:'Vestido floral', cat:'ninos', desc:'Liviano y fresco, perfecto para el verano. Cierre en la espalda.', price:2800, sizes:['4','6','8','10','12'], icon:'👗', bg:'ninos-bg', badge:'Perfecto estado' },
+    { id:7, name:'Campera niño', cat:'ninos', desc:'Rompeviento impermeable. Bolsillos laterales, capucha removible.', price:3500, sizes:['4','6','8','10','12','14'], icon:'🧥', bg:'ninos-bg', badge:'Perfecto estado' },
+    { id:8, name:'Remera básica mujer', cat:'adultos', desc:'Corte recto, algodón premium. Colores neutros que combinan con todo.', price:2000, sizes:['XS','S','M','L','XL'], icon:'👚', bg:'adultos-bg', badge:'Nuevo' },
+    { id:9, name:'Jean tiro alto', cat:'adultos', desc:'Corte slim, tiro alto. Clásico que nunca falla, en excelente estado.', price:4500, sizes:['36','38','40','42','44'], icon:'👖', bg:'adultos-bg', badge:'Perfecto estado' },
+    { id:10, name:'Vestido midi', cat:'adultos', desc:'Tela floreada, ideal para verano. Escote en V, botones frontales.', price:3800, sizes:['S','M','L','XL'], icon:'👗', bg:'adultos-bg', badge:'Perfecto estado' },
+    { id:11, name:'Saco de lana', cat:'adultos', desc:'Tejido artesanal, abrigo liviano. Perfecto para entretiempo.', price:5200, sizes:['S','M','L','XL','XXL'], icon:'🧶', bg:'adultos-bg', badge:'Nuevo' },
+    { id:12, name:'Pantalón palazzo', cat:'adultos', desc:'Fluido y elegante. Cintura elástica, caída perfecta.', price:3200, sizes:['XS','S','M','L','XL'], icon:'🩱', bg:'adultos-bg', badge:'Perfecto estado' },
+  ];
+
+  // Estado del carrito
+  let cart = [];
+  let selectedSizes = {};
+
+  function renderProducts(filter = 'todos') {
+    const grid = document.getElementById('productsGrid');
+    const filtered = filter === 'todos' ? products : products.filter(p => p.cat === filter);
+    grid.innerHTML = filtered.map(p => `
+      <div class="product-card" data-id="${p.id}">
+        <div class="product-img ${p.bg}">
+          <span>${p.icon}</span>
+          <span class="product-badge">${p.badge}</span>
+        </div>
+        <div class="product-body">
+          <div class="product-cat">${p.cat === 'bebes' ? '👶 Bebés' : p.cat === 'ninos' ? '🧒 Niños' : '🧑 Adultos'}</div>
+          <div class="product-name">${p.name}</div>
+          <div class="product-desc">${p.desc}</div>
+          <div class="product-sizes">
+            ${p.sizes.map(s => `<button class="size-btn" onclick="selectSize(${p.id},'${s}',this)">${s}</button>`).join('')}
+          </div>
+          <div class="product-footer">
+            <div class="product-price">$${p.price.toLocaleString('es-AR')}</div>
+            <button class="add-cart-btn" onclick="addToCart(${p.id})">+ Agregar</button>
+          </div>
+        </div>
+      </div>
+    `).join('');
+  }
+
+  function selectSize(productId, size, btn) {
+    const card = btn.closest('.product-card');
+    card.querySelectorAll('.size-btn').forEach(b => b.classList.remove('selected'));
+    btn.classList.add('selected');
+    selectedSizes[productId] = size;
+  }
+
+  function addToCart(productId) {
+    const product = products.find(p => p.id === productId);
+    const size = selectedSizes[productId];
+    if (!size) {
+      showToast('👆 Elegí un talle primero');
+      return;
+    }
+    const existing = cart.find(i => i.id === productId && i.size === size);
+    if (existing) {
+      existing.qty++;
+    } else {
+      cart.push({ ...product, size, qty: 1 });
+    }
+    updateCart();
+    showToast(`✅ ${product.name} (${size}) agregado`);
+  }
+
+  function removeFromCart(index) {
+    cart.splice(index, 1);
+    updateCart();
+  }
+
+  function updateCart() {
+    const count = cart.reduce((s, i) => s + i.qty, 0);
+    const total = cart.reduce((s, i) => s + i.price * i.qty, 0);
+    document.getElementById('cartCount').textContent = count;
+    document.getElementById('cartTotal').textContent = '$' + total.toLocaleString('es-AR');
+
+    const itemsEl = document.getElementById('cartItems');
+    if (cart.length === 0) {
+      itemsEl.innerHTML = '<div class="cart-empty"><span>🌿</span>Tu carrito está vacío.<br>¡Encontrá tu próxima prenda favorita!</div>';
+    } else {
+      itemsEl.innerHTML = cart.map((item, i) => `
+        <div class="cart-item">
+          <div class="cart-item-icon">${item.icon}</div>
+          <div class="cart-item-info">
+            <div class="cart-item-name">${item.name}</div>
+            <div class="cart-item-size">Talle: ${item.size} · Cantidad: ${item.qty}</div>
+            <div class="cart-item-price">$${(item.price * item.qty).toLocaleString('es-AR')}</div>
+          </div>
+          <button class="cart-item-remove" onclick="removeFromCart(${i})">✕</button>
+        </div>
+      `).join('');
+    }
+
+    // Armar mensaje WhatsApp
+    if (cart.length > 0) {
+      let msg = '¡Hola! Quiero hacer el siguiente pedido:%0A%0A';
+      cart.forEach(item => {
+        msg += `▪ ${item.name} — Talle: ${item.size} — $${item.price.toLocaleString('es-AR')} x${item.qty}%0A`;
+      });
+      msg += `%0A💚 *Total: $${total.toLocaleString('es-AR')}*%0A%0A¿Cómo coordinamos la entrega?`;
+      document.getElementById('whatsappBtn').href = `https://wa.me/${WA_NUMBER}?text=${msg}`;
+    }
+  }
+
+  function toggleCart() {
+    const overlay = document.getElementById('cartOverlay');
+    const drawer = document.getElementById('cartDrawer');
+    overlay.classList.toggle('open');
+    drawer.classList.toggle('open');
+  }
+
+  function filterProducts(cat, btn) {
+    document.querySelectorAll('.filter-tab').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    renderProducts(cat);
+  }
+
+  function showToast(msg) {
+    const toast = document.getElementById('toast');
+    toast.textContent = msg;
+    toast.classList.add('show');
+    setTimeout(() => toast.classList.remove('show'), 2500);
+  }
+
+  // Init
+  renderProducts();
+</script>
+</body>
+</html>
